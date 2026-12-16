@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kebabies · Development tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#192842;font:15px/1.45 "Segoe UI",system-ui,sans-serif;--line:#dbe4f2;--muted:#596b86;--dark:#19498b}button,input,textarea,select{font:inherit;color:inherit}button,a{cursor:pointer}button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550}button:hover,a:hover{filter:brightness(.94)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #549fef;outline-offset:2px}svg{width:19px;height:19px;vertical-align:middle;flex:none}aside{position:fixed;inset:0 auto 0 0;width:266px;background:#112b51;color:#e6efff;display:flex;flex-direction:column;padding:27px 15px 16px}header{display:flex;gap:13px;align-items:center;padding:0 11px 25px}header b{display:block;letter-spacing:-1px;font-size:24px;line-height:1.2}header span{color:#bed2f0;font-size:13px}.mark{display:grid;place-items:center;background:#ffd283;color:#132b50;width:43px;height:43px;border-radius:13px}.mark svg{width:27px;height:27px}nav{overflow:auto;scrollbar-width:thin;scrollbar-color:#476998 transparent;flex:1}aside button{width:100%;justify-content:start;color:#d5e5ff;padding:10px 12px;font-size:14px;border-radius:9px;text-align:left;gap:12px;margin-bottom:2px;font-weight:450}aside button:hover,aside .active{background:#244979;color:white}aside .active{font-weight:600}aside .active svg{color:#ffd283}aside small{margin-left:auto;color:#b6cbee;font-variant-numeric:tabular-nums}aside footer{border-top:1px solid #38567d;margin-top:12px;padding-top:10px}.label{font-size:11px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;color:#a4bcdf;margin:22px 12px 10px}
+main{margin-left:266px;padding:36px clamp(24px,4.4vw,85px) 64px}.wrap{max-width:1150px;margin:auto}.flex,.bar,.head,.row,.actions,.filters{display:flex;align-items:center;gap:10px}.bar{justify-content:space-between;flex-wrap:wrap}h1,h2,p{margin:0}h1{letter-spacing:-1.5px;font-size:clamp(29px,3vw,40px);line-height:1.2}p,.muted{color:var(--muted);font-size:14px}p{margin-top:7px}.btn{padding:10px 15px;border-radius:10px;background:white;border:1px solid #d4dfef;font-size:14px;min-height:42px}.primary{background:var(--dark);color:white;border-color:var(--dark)}.meter{height:7px;border-radius:8px;background:#dfe7f5;overflow:hidden;display:flex;margin-top:20px}.meter i{transition:width .2s}.tools{margin:24px 0 18px}.filters{gap:6px;flex-wrap:wrap}.chip{padding:7px 11px;border:1px solid var(--line);background:white;border-radius:24px;font-size:13px;gap:6px}.chip.active{background:#193f76;color:white;border-color:#193f76}.chip small{opacity:.8;font-size:12px}.dot{width:9px;height:9px;border-radius:50%;background:var(--c)}.search{background:white;border:1px solid #d4dfef;border-radius:10px;display:flex;align-items:center;gap:8px;padding:9px 12px;color:#596c87}.search input{border:0;outline:0;width:170px;font-size:14px}.search:focus-within{box-shadow:0 0 0 2px #5a89ca}.sub{margin-bottom:12px;color:#536581;font-size:13px}.sub button:hover,.text:hover{text-decoration:underline}
+section{background:white;border:1px solid var(--line);border-radius:17px;margin-bottom:18px;box-shadow:0 2px 4px #14284a04;overflow:hidden}.head{padding:16px 21px;gap:12px}.fold{flex:1;justify-content:start;text-align:left;gap:12px;min-width:0}.symbol{background:#ffedcf;color:#91511a;padding:10px;border-radius:11px;display:grid;place-items:center}.symbol svg{width:21px;height:21px}h2{font-size:20px;letter-spacing:-.6px;overflow-wrap:anywhere}.count{font-size:12px;font-weight:550;color:var(--muted);white-space:nowrap}.icon{color:#60738f;border-radius:7px;width:31px;height:31px;display:inline-grid;place-items:center;flex:none}.icon:hover{background:#eaf1fc}.row{border-top:1px solid #e8eef7;padding:11px 21px 11px 26px;min-height:59px;gap:12px}.row:hover{background:#f7faff}.topic{flex:1;text-align:left;justify-content:start;min-width:0;overflow-wrap:anywhere}.topic small{display:block;font-weight:400;color:#596e8b;margin-top:3px;white-space:pre-wrap}.ticks{display:flex;gap:7px}.tick{width:34px;height:31px;background:var(--bg);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 28%,white);border-radius:8px}.tick svg{stroke-width:2.7;width:17px}.tick[aria-pressed=true]{background:var(--c);color:white;box-shadow:0 0 0 2px white,0 0 0 4px var(--c)}.tick[aria-pressed=true] svg{stroke-width:3.4}.status{font-size:12px;font-weight:600;color:var(--c);margin-right:7px}.add{border-top:1px solid #e8eef7;color:#245a9b;padding:13px 24px;font-size:14px;width:100%;justify-content:start}.add:hover{background:#f0f6ff}.empty{text-align:center;padding:50px 15px}.empty button{margin-top:15px}dialog{width:min(460px,94vw);border:0;border-radius:19px;padding:26px;color:inherit;box-shadow:0 25px 90px #1025442b}dialog::backdrop{background:#0c1c3970}dialog label{display:block;font-weight:600;font-size:14px;margin:16px 0}dialog input,textarea,select{border:1px solid #c7d3e6;border-radius:9px;width:100%;padding:10px;margin-top:6px;font-weight:400}textarea{resize:vertical}dialog .actions{margin-top:22px;justify-content:end;flex-wrap:wrap}.danger{color:#ad382f;margin-right:auto}.mobile{display:none}#notice{position:fixed;bottom:20px;right:20px;background:#173c72;color:white;padding:12px 20px;border-radius:11px;max-width:85vw;z-index:5}#notice:empty{display:none}#saved{font-size:12px;color:#536889}#saved.warn{color:#a53429;font-weight:bold}a{color:#205aa4}#shade{display:none}
+@media(max-width:1030px){aside{width:230px}main{margin-left:230px;padding:25px 22px}.search{width:100%}.search input{width:100%}.status{display:none}}
+@media(max-width:800px){aside{display:none;width:min(310px,86vw);z-index:4}body.open aside{display:flex}body.open #shade{display:block;position:fixed;inset:0;background:#0b193580;z-index:3}.mobile{display:flex;margin-bottom:20px}main{margin:0;padding:18px 14px}.row,.head{padding:12px;gap:7px}.fold{gap:8px}.actions{gap:6px}.btn{padding:8px 11px}.ticks{gap:6px}.tick{height:33px;width:31px}.filters{gap:5px}.chip{padding:6px 9px}.symbol{padding:7px}.count{font-size:11px}.topic{font-size:14px}h2{font-size:18px}.head .icon,.row .icon{width:25px}.tools{margin-top:17px}.add{padding:12px}.head{flex-wrap:wrap}.fold{flex-basis:45%}.row{flex-wrap:wrap}.topic{min-width:100px}h1{overflow-wrap:anywhere}.bar>div{max-width:100%}}
+#theme{height:42px;width:42px;padding:0;flex:none}
+html.dark{color-scheme:dark;background:#070e1c}
+.dark body{background:#070e1c;color:#ecf3ff;--line:#304463;--muted:#b0c3df;--dark:#90bfff}
+.dark aside{background:#0c1c36;border-right:1px solid #254263}
+.dark aside .active,.dark aside button:hover{background:#20477d}
+.dark section,.dark dialog{background:#162439}
+.dark .row,.dark .add{border-color:#293b56}
+.dark .row:hover,.dark .add:hover,.dark .icon:hover{background:#1f3452}
+.dark .btn,.dark .chip,.dark .search,.dark dialog input,.dark textarea,.dark select{background:#1a2b45;border-color:#3a5275;color:#e1ecff}
+.dark .search input{background:transparent;color:inherit}
+.dark input::placeholder,.dark textarea::placeholder{color:#9bb0cc}
+.dark .primary,.dark .chip.active{background:#88baff;color:#071d3e;border-color:#88baff}
+.dark .meter{background:#2d4262}
+.dark .icon,.dark .topic small,.dark .sub,.dark #saved{color:#b0c3df}
+.dark a,.dark .add{color:#98c8ff}
+.dark .danger,.dark #saved.warn{color:#ff999d}
+.dark .symbol{filter:brightness(.88)}
+.dark .tick{background:color-mix(in srgb,var(--c) 10%,#101e33);border-color:color-mix(in srgb,var(--c) 40%,#101e33)}
+.dark .tick[aria-pressed=true]{background:var(--c);color:#081324;box-shadow:0 0 0 2px #162439,0 0 0 4px var(--c)}
+.dark #notice{background:#c4deff;color:#112b51}
+.dark dialog::backdrop{background:#020714ad}
+.dark button:hover,.dark a:hover{filter:brightness(1.12)}
+
+[hidden]{display:none!important}
+#role{font-size:13px;color:#c6d9f7;margin:12px;display:block}
+#saved.warn{color:#b44032}
+.topic{font-weight:500}
+.result{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--c);font-weight:600}
+.result svg{width:18px;stroke-width:2.8}
+.tick:disabled{opacity:.6;cursor:wait}
+#loginError{color:#c2423c}.dark #loginError{color:#ff999d}
+@media(max-width:800px){.row{flex-wrap:nowrap}.topic{min-width:0}.ticks{flex:none}.result{white-space:nowrap}.actions{flex-wrap:wrap}}
+</style>
+<script>document.documentElement.classList.add('dark');try{if(localStorage.getItem('kebabies.chat.theme')==='light')document.documentElement.classList.remove('dark')}catch{}</script>
+<div id="shade" onclick="menu(false)"></div><aside><header><div class="mark" id="logo"></div><div><b>Kebabies</b><span>Development tracker</span></div></header><nav id="nav"></nav><footer><span id="role">Public view</span></footer></aside>
+<main><div class="wrap"><div class="bar mobile"><button onclick="menu(true)" id="mobile">Kebabies · Categories</button></div>
+<div class="bar"><div><h1 id="heading"></h1><p id="progress"></p></div><div class="actions"><button class="btn" id="theme"></button><button class="btn" id="auth" hidden>Owner sign in</button></div></div>
+<div class="meter" id="meter"></div>
+<div class="bar tools"><div id="filters" class="filters"></div><label class="search" id="search"><input type="search" id="query" aria-label="Search topics" placeholder="Search topics…"></label></div>
+<div class="bar sub"><span id="saved"></span><button id="toggle"></button></div><div id="list"></div>
+</div></main>
+<dialog id="modal" aria-labelledby="loginTitle"><form id="form" method="dialog">
+<h2 id="loginTitle">Owner sign in</h2><p>Visitors can follow progress without signing in.</p>
+<label>Email<input type="email" id="email" autocomplete="username" required></label>
+<label>Password<input type="password" id="password" autocomplete="current-password" required></label>
+<p role="alert" id="loginError"></p>
+<div class="actions"><button class="btn" id="cancel" type="button">Cancel</button><button class="btn primary" id="submit">Sign in</button></div></form></dialog><div role="status" id="notice"></div>
+<script>
+const $=id=>document.getElementById(id), paths={sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5',moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+check:'M5 12l4 4L19 6',plus:'M12 5v14M5 12h14',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',menu:'M3 6h18M3 12h18M3 18h18',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',chat:'M4 3h16v14H10l-6 4zM8 9l3 3 5-5',
+sound:'M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4',people:'M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21v-2q0-5 8-5t8 5v2M18 5q5 3 0 6M20 14q3 1 3 5',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',shop:'M3 10l2-6h14l2 6q-3 5-6 0-3 5-6 0-3 5-6 0M5 13v7h14v-7M10 20v-5h4v5',food:'M4 3v6q0 4 6 2V3M7 3v18M19 21V3q-5 3-5 11h5',box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5',cash:'M3 5h18v14H3zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM6 12h.1M18 12h.1',star:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',screen:'M3 4h18v13H3zM12 17v4M8 21h8',art:'M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M16 8h.1',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2',flag:'M5 22V3q4-2 8 0t7 0v11q-4 2-8 0t-7 0'}
+function icon(n){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>'}
+const data=[
+  {
+    "name": "Sound",
+    "ico": "sound",
+    "items": [
+      {
+        "id": 1,
+        "name": "Music"
+      },
+      {
+        "id": 2,
+        "name": "Sound effects (SFX)"
+      },
+      {
+        "id": 3,
+        "name": "Ambience"
+      },
+      {
+        "id": 4,
+        "name": "Voice & dialogue"
+      },
+      {
+        "id": 5,
+        "name": "Mixing & volume controls"
+      }
+    ]
+  },
+  {
+    "name": "NPCs",
+    "ico": "people",
+    "items": [
+      {
+        "id": 6,
+        "name": "Customers"
+      },
+      {
+        "id": 7,
+        "name": "Rival shop NPCs"
+      },
+      {
+        "id": 8,
+        "name": "Grandpa"
+      },
+      {
+        "id": 9,
+        "name": "Landlord"
+      },
+      {
+        "id": 10,
+        "name": "Staff & hiring"
+      },
+      {
+        "id": 11,
+        "name": "Health inspectors"
+      },
+      {
+        "id": 12,
+        "name": "Navigation & animations"
+      }
+    ]
+  },
+  {
+    "name": "Story",
+    "ico": "book",
+    "items": [
+      {
+        "id": 13,
+        "name": "Family shop handover"
+      },
+      {
+        "id": 14,
+        "name": "Corporate pressure"
+      },
+      {
+        "id": 15,
+        "name": "Grandpa’s relationship"
+      },
+      {
+        "id": 16,
+        "name": "Dialogue & phone calls"
+      },
+      {
+        "id": 17,
+        "name": "Independent ending"
+      },
+      {
+        "id": 18,
+        "name": "Franchise ending"
+      },
+      {
+        "id": 19,
+        "name": "Landlord takeover"
+      }
+    ]
+  },
+  {
+    "name": "Player & controls",
+    "ico": "people",
+    "items": [
+      {
+        "id": 20,
+        "name": "First-person camera & movement"
+      },
+      {
+        "id": 21,
+        "name": "Interaction & carrying"
+      },
+      {
+        "id": 22,
+        "name": "Placement & building"
+      },
+      {
+        "id": 23,
+        "name": "Keybinds & prompts"
+      },
+      {
+        "id": 24,
+        "name": "Character appearance & animation"
+      }
+    ]
+  },
+  {
+    "name": "Shop & shifts",
+    "ico": "clock",
+    "items": [
+      {
+        "id": 25,
+        "name": "Opening & preparation"
+      },
+      {
+        "id": 26,
+        "name": "Day and night cycle"
+      },
+      {
+        "id": 27,
+        "name": "Closing & equipment shutdown"
+      },
+      {
+        "id": 28,
+        "name": "Apartment & sleep"
+      },
+      {
+        "id": 29,
+        "name": "Shift summary & cumulative results"
+      },
+      {
+        "id": 30,
+        "name": "Three-shift test & repeatable days"
+      }
+    ]
+  },
+  {
+    "name": "Food & menu",
+    "ico": "food",
+    "items": [
+      {
+        "id": 31,
+        "name": "Menu, pricing & recipes"
+      },
+      {
+        "id": 32,
+        "name": "Ingredients & portions"
+      },
+      {
+        "id": 33,
+        "name": "Burgers & toppings"
+      },
+      {
+        "id": 34,
+        "name": "Chips"
+      },
+      {
+        "id": 35,
+        "name": "Drinks & combos"
+      },
+      {
+        "id": 36,
+        "name": "Packaging & labels"
+      }
+    ]
+  },
+  {
+    "name": "Kitchen stations",
+    "ico": "shop",
+    "items": [
+      {
+        "id": 37,
+        "name": "Chopping & onion prep"
+      },
+      {
+        "id": 38,
+        "name": "Griddle cooking"
+      },
+      {
+        "id": 39,
+        "name": "Fryer cooking"
+      },
+      {
+        "id": 40,
+        "name": "Chip portioning"
+      },
+      {
+        "id": 41,
+        "name": "Burger assembly"
+      },
+      {
+        "id": 42,
+        "name": "Packing & collection rack"
+      }
+    ]
+  },
+  {
+    "name": "Orders & service",
+    "ico": "chat",
+    "items": [
+      {
+        "id": 43,
+        "name": "Queues & patience"
+      },
+      {
+        "id": 44,
+        "name": "Customer orders & tickets"
+      },
+      {
+        "id": 45,
+        "name": "Order board"
+      },
+      {
+        "id": 46,
+        "name": "Till, cash & card payments"
+      },
+      {
+        "id": 47,
+        "name": "Handoff & corrections"
+      },
+      {
+        "id": 48,
+        "name": "Missed orders & satisfaction"
+      }
+    ]
+  },
+  {
+    "name": "Stock & suppliers",
+    "ico": "box",
+    "items": [
+      {
+        "id": 49,
+        "name": "Supplier ordering & fees"
+      },
+      {
+        "id": 50,
+        "name": "Deliveries & cartons"
+      },
+      {
+        "id": 51,
+        "name": "Shelves, fridge & freezer"
+      },
+      {
+        "id": 52,
+        "name": "Restocking & containers"
+      },
+      {
+        "id": 53,
+        "name": "Stock counts & spoilage"
+      }
+    ]
+  },
+  {
+    "name": "Money & bills",
+    "ico": "cash",
+    "items": [
+      {
+        "id": 54,
+        "name": "Shop balance & ledger"
+      },
+      {
+        "id": 55,
+        "name": "Rent & landlord terms"
+      },
+      {
+        "id": 56,
+        "name": "Utilities & equipment costs"
+      },
+      {
+        "id": 57,
+        "name": "Tax"
+      },
+      {
+        "id": 58,
+        "name": "Staff wages"
+      },
+      {
+        "id": 59,
+        "name": "Advertising expenses"
+      },
+      {
+        "id": 60,
+        "name": "Invoices & overdue bills"
+      },
+      {
+        "id": 61,
+        "name": "Daily settlement & profit"
+      }
+    ]
+  },
+  {
+    "name": "Cleaning & hygiene",
+    "ico": "check",
+    "items": [
+      {
+        "id": 62,
+        "name": "Waste & disposal"
+      },
+      {
+        "id": 63,
+        "name": "Dirty stations & cleaning"
+      },
+      {
+        "id": 64,
+        "name": "Food safety"
+      },
+      {
+        "id": 65,
+        "name": "Health inspections"
+      }
+    ]
+  },
+  {
+    "name": "Progression",
+    "ico": "star",
+    "items": [
+      {
+        "id": 66,
+        "name": "Skills & unlocks"
+      },
+      {
+        "id": 67,
+        "name": "Equipment & shop upgrades"
+      },
+      {
+        "id": 68,
+        "name": "Expansion & franchises"
+      },
+      {
+        "id": 69,
+        "name": "Reputation & popularity"
+      },
+      {
+        "id": 70,
+        "name": "Advertising campaigns"
+      }
+    ]
+  },
+  {
+    "name": "Rival shop",
+    "ico": "flag",
+    "items": [
+      {
+        "id": 71,
+        "name": "Rival performance"
+      },
+      {
+        "id": 72,
+        "name": "Customer competition"
+      },
+      {
+        "id": 73,
+        "name": "After-hours visits"
+      },
+      {
+        "id": 74,
+        "name": "Sabotage & consequences"
+      }
+    ]
+  },
+  {
+    "name": "World & interiors",
+    "ico": "shop",
+    "items": [
+      {
+        "id": 75,
+        "name": "Shop layout"
+      },
+      {
+        "id": 76,
+        "name": "Furniture & fixtures"
+      },
+      {
+        "id": 77,
+        "name": "Upstairs apartment"
+      },
+      {
+        "id": 78,
+        "name": "Street & neighbourhood"
+      },
+      {
+        "id": 79,
+        "name": "Rival premises"
+      },
+      {
+        "id": 80,
+        "name": "Lighting & atmosphere"
+      }
+    ]
+  },
+  {
+    "name": "Art & animation",
+    "ico": "art",
+    "items": [
+      {
+        "id": 81,
+        "name": "Art direction"
+      },
+      {
+        "id": 82,
+        "name": "Character models"
+      },
+      {
+        "id": 83,
+        "name": "Food & prop models"
+      },
+      {
+        "id": 84,
+        "name": "Materials & textures"
+      },
+      {
+        "id": 85,
+        "name": "Animation & visual effects"
+      },
+      {
+        "id": 86,
+        "name": "Branding & signage"
+      }
+    ]
+  },
+  {
+    "name": "UI & accessibility",
+    "ico": "screen",
+    "items": [
+      {
+        "id": 87,
+        "name": "Main menu & settings"
+      },
+      {
+        "id": 88,
+        "name": "HUD & notifications"
+      },
+      {
+        "id": 89,
+        "name": "Computer apps"
+      },
+      {
+        "id": 90,
+        "name": "Tutorials & tooltips"
+      },
+      {
+        "id": 91,
+        "name": "Accessibility & localisation"
+      }
+    ]
+  },
+  {
+    "name": "Multiplayer",
+    "ico": "people",
+    "items": [
+      {
+        "id": 92,
+        "name": "Hosting & joining"
+      },
+      {
+        "id": 93,
+        "name": "Shared interactions & ownership"
+      },
+      {
+        "id": 94,
+        "name": "Stock & payment conflicts"
+      },
+      {
+        "id": 95,
+        "name": "Late joins & disconnects"
+      },
+      {
+        "id": 96,
+        "name": "Co-op testing"
+      }
+    ]
+  },
+  {
+    "name": "Saves & data",
+    "ico": "save",
+    "items": [
+      {
+        "id": 97,
+        "name": "Save slots & loading"
+      },
+      {
+        "id": 98,
+        "name": "Shop state & pending orders"
+      },
+      {
+        "id": 99,
+        "name": "Player profiles & preferences"
+      },
+      {
+        "id": 100,
+        "name": "Save upgrades & recovery"
+      }
+    ]
+  },
+  {
+    "name": "Testing & release",
+    "ico": "flag",
+    "items": [
+      {
+        "id": 101,
+        "name": "Solo playtests"
+      },
+      {
+        "id": 102,
+        "name": "Economy & difficulty balance"
+      },
+      {
+        "id": 103,
+        "name": "Performance & hardware"
+      },
+      {
+        "id": 104,
+        "name": "Bugs & regressions"
+      },
+      {
+        "id": 105,
+        "name": "Packaging & builds"
+      },
+      {
+        "id": 106,
+        "name": "Early Access & full release"
+      }
+    ]
+  }
+]
+const states=['Unmarked','Red','Amber','Green'],labels=['Unmarked','Blocked','In progress','Done'],colors=['#909eb3','#bd4243','#a96500','#12784f'],bg=['','#fff1f1','#fff6df','#e8f7ee']
+const themeKey='kebabies.chat.theme',dayColors=colors.slice()
+function updateTheme(){
+ const dark=document.documentElement.classList.contains('dark')
+ colors.splice(0,4,...(dark?['#95a9c6','#ff9094','#ffc56b','#72dfac']:dayColors))
+ const b=$('theme')
+ b.title=dark?'Switch to light mode':'Switch to dark mode'
+ b.setAttribute('aria-label',b.title)
+ b.innerHTML=icon(dark?'sun':'moon')
+}
+$('theme').onclick=()=>{
+ const dark=document.documentElement.classList.toggle('dark')
+ try{localStorage.setItem(themeKey,dark?'dark':'light')}catch{info('Theme changed for this session only')}
+ updateTheme();render()
+}
+updateTheme()
+let current=-1,filter=-1,closed=new Set(),timer
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function info(msg){$('notice').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',3300)}
+function menu(on){document.body.classList.toggle('open',on)}
+function go(i){current=i;filter=-1;$('query').value='';closed.clear();menu(false);render();scrollTo(0,0)}
+function tally(items){return items.filter(t=>t.s===3).length}
+function navBtn(i,name,ico,items){return '<button class="'+(current===i?'active':'')+'" onclick="go('+i+')">'+icon(ico)+'<span>'+esc(name)+'</span><small>'+tally(items)+'/'+items.length+'</small></button>'}
+function render(){
+const all=data.flatMap(g=>g.items),base=current<0?all:data[current].items,q=$('query').value.trim().toLowerCase()
+$('nav').innerHTML=navBtn(-1,'All categories','grid',all)+'<div class="label">Categories</div>'+data.map((g,i)=>navBtn(i,g.name,g.ico,g.items)).join('')
+$('heading').textContent=current<0?'All categories':data[current].name
+$('progress').textContent=(current<0?data.length+' categories  ·  ':'')+tally(base)+' of '+base.length+' topics done'
+$('meter').innerHTML=[3,2,1].map(s=>'<i style="background:'+colors[s]+';width:'+100*base.filter(t=>t.s===s).length/(base.length||1)+'%"></i>').join('')
+const match=(g,t)=>[g.name,t.name].some(x=>x.toLowerCase().includes(q))
+const groups=data.map((g,i)=>({g,i,ts:g.items.map((t,j)=>({t,j})).filter(({t})=>match(g,t))})).filter(({i})=>current<0||current===i)
+const topics=groups.flatMap(x=>x.ts)
+$('filters').innerHTML=[-1,3,2,1,0].map(s=>'<button class="chip '+(filter===s?'active':'')+'" onclick="filter='+s+';closed.clear();render()">'+(s<0?'All':'<span class="dot" style="--c:'+colors[s]+'"></span>'+labels[s])+' <small>'+topics.filter(({t})=>s<0||t.s===s).length+'</small></button>').join('')
+const shown=groups.map(x=>({...x,ts:x.ts.filter(({t})=>filter<0||t.s===filter)})).filter(({g,ts})=>ts.length||(!g.items.length&&filter<0&&g.name.toLowerCase().includes(q)))
+const expand=shown.every(({i})=>closed.has(i))
+$('toggle').textContent=shown.length?(expand?'Expand all':'Collapse all'):''
+$('toggle').onclick=()=>{shown.forEach(({i})=>expand?closed.delete(i):closed.add(i));render()}
+$('list').innerHTML=shown.map(({g,i,ts})=>'<section><div class="head"><button class="fold" aria-expanded="'+!closed.has(i)+'" onclick="fold('+i+')"><span class="symbol" style="background:'+['#ffedcf','#dcebff','#eee8fc','#e5effc'][i%4]+';color:'+['#90551a','#18568f','#694a94','#315c97'][i%4]+'">'+icon(g.ico)+'</span><h2>'+esc(g.name)+'</h2></button><span class="count">'+tally(g.items)+' / '+g.items.length+' done</span><button class="icon" title="Toggle topics" onclick="fold('+i+')">'+icon(closed.has(i)?'right':'down')+'</button></div>'+(closed.has(i)?'':ts.map(({t,j})=>row(t,i,j)).join('')+'')+'</section>').join('')||'<section class="empty">No topics here yet.<br><button class="btn" onclick="go(-1)">Show all categories</button></section>'
+}
+function fold(i){closed.has(i)?closed.delete(i):closed.add(i);render()}
+
+function row(t,i,j){
+ const s=t.s
+ const badge='<span class="result" style="--c:'+colors[s]+'">'+(s?icon('check'):'')+labels[s]+'</span>'
+ const buttons=[3,2,1].map(value=>'<button class="tick" '+(writing?'disabled':'')+' aria-label="'+esc(t.name)+' · '+labels[value]+'" aria-pressed="'+(s===value)+'" title="'+labels[value]+' · Select again to clear" style="--c:'+colors[value]+';--bg:'+bg[value]+'" onclick="mark('+i+','+j+','+value+')">'+icon('check')+'</button>').join('')
+ return '<div class="row"><span class="topic">'+esc(t.name)+'</span>'+(session?'<span class="status" style="--c:'+colors[s]+'">'+labels[s]+'</span><div class="ticks">'+buttons+'</div>':badge)+'</div>'
+}
+const projectUrl=''
+const publishableKey=''
+const connected=/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(projectUrl)&&publishableKey.startsWith('sb_publishable_')
+const topics=data.flatMap(g=>g.items)
+for(const t of topics)t.s=0
+let session=null,writing=false,loading=false,revision=0,expiry,attempt=0,ready=false
+function message(text,error=false){
+ $('saved').textContent=text
+ $('saved').className=error?'warn':''
+}
+async function request(path,token='',method='GET',body){
+ const headers={apikey:publishableKey,'Content-Type':'application/json'}
+ if(token)headers.Authorization='Bearer '+token
+ if(method==='PATCH')headers.Prefer='return=representation'
+ const response=await fetch(projectUrl+path,{headers,method,body:JSON.stringify(body),cache:'no-store',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(12000)})
+ if(!response.ok)throw Error(String(response.status))
+ return response.status===204?null:response.json()
+}
+function account(token,seconds){
+ clearTimeout(expiry)
+ session=token
+ $('role').textContent=token?'Owner view':'Public view'
+ $('auth').textContent=token?'Sign out':'Owner sign in'
+ if(token)expiry=setTimeout(()=>{account(null);info('Session expired. Sign in again.')},Math.max(1,seconds-20)*1000)
+ render()
+}
+async function refresh(){
+ if(!connected||loading||writing)return
+ loading=true
+ const version=revision
+ try{
+  const rows=await request('/rest/v1/tracker_status?select=id,status')
+  if(version!==revision)return
+  const values=new Map(rows.map(r=>[r.id,r.status]))
+  if(!topics.every(t=>Number.isInteger(values.get(t.id))&&values.get(t.id)>=0&&values.get(t.id)<=3))throw Error('Incomplete')
+  const changed=topics.some(t=>t.s!==values.get(t.id))
+  for(const t of topics)t.s=values.get(t.id)
+  ready=true
+  $('auth').hidden=false
+  message('Synced · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))
+  if(changed)render()
+ }catch{
+  if(version===revision)message(ready?'Offline · Showing last known progress':'Sync unavailable · Statuses not loaded',true)
+ }finally{loading=false}
+}
+async function mark(i,j,value){
+ if(!session||writing||!ready)return
+ const t=data[i].items[j],status=t.s===value?0:value
+ writing=true
+ revision++
+ render()
+ message('Saving…')
+ try{
+  const rows=await request('/rest/v1/tracker_status?id=eq.'+t.id+'&status=eq.'+t.s+'&select=id,status',session,'PATCH',{status})
+  if(rows.length!==1||rows[0].id!==t.id||rows[0].status!==status)throw Error('Conflict')
+  t.s=status
+  message('Saved · Visible to everyone')
+ }catch(e){
+  if(['401','403'].includes(e.message))account(null)
+  info('Update not confirmed. Refreshing progress.')
+  message('Update not confirmed',true)
+ }finally{
+  writing=false
+  render()
+  refresh()
+ }
+}
+$('auth').onclick=()=>{
+ if(session){
+  const old=session
+  account(null)
+  request('/auth/v1/logout?scope=local',old,'POST').catch(()=>info('Signed out locally'))
+ }else{
+  $('loginError').textContent=''
+  $('modal').showModal()
+ }
+}
+$('cancel').onclick=()=>$('modal').close()
+$('modal').onclose=()=>{attempt++;$('form').reset();$('submit').disabled=false}
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ if(!connected||$('submit').disabled)return
+ const id=++attempt
+ $('submit').disabled=true
+ $('loginError').textContent=''
+ try{
+  const result=await request('/auth/v1/token?grant_type=password','','POST',{email:$('email').value.trim(),password:$('password').value})
+  const token=result.access_token
+  if(!token||await request('/rest/v1/rpc/tracker_is_owner',token,'POST',{})!==true||id!==attempt){
+   if(token)request('/auth/v1/logout?scope=local',token,'POST').catch(()=>{})
+   throw Error('Denied')
+  }
+  $('modal').close()
+  account(token,result.expires_in)
+  refresh()
+ }catch{
+  if(id===attempt)$('loginError').textContent='Owner sign-in failed. Check your details and connection.'
+ }finally{
+  if(id===attempt){$('password').value='';$('submit').disabled=false}
+ }
+}
+$('logo').innerHTML=icon('chat')
+$('mobile').insertAdjacentHTML('afterbegin',icon('menu'))
+$('search').insertAdjacentHTML('afterbegin',icon('search'))
+$('query').oninput=()=>{closed.clear();render()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+render()
+if(connected){
+ message('Loading shared progress…')
+ refresh()
+ setInterval(()=>{if(!document.hidden)refresh()},30000)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+ window.addEventListener('online',refresh)
+}else message('Read-only preview · Shared progress is not connected yet')
+</script></html>
