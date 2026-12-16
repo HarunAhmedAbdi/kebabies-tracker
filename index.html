@@ -646,8 +646,8 @@ function row(t,i,j){
  const buttons=[3,2,1].map(value=>'<button class="tick" '+(writing?'disabled':'')+' aria-label="'+esc(t.name)+' · '+labels[value]+'" aria-pressed="'+(s===value)+'" title="'+labels[value]+' · Select again to clear" style="--c:'+colors[value]+';--bg:'+bg[value]+'" onclick="mark('+i+','+j+','+value+')">'+icon('check')+'</button>').join('')
  return '<div class="row"><span class="topic">'+esc(t.name)+'</span>'+(session?'<span class="status" style="--c:'+colors[s]+'">'+labels[s]+'</span><div class="ticks">'+buttons+'</div>':badge)+'</div>'
 }
-const projectUrl=''
-const publishableKey=''
+const projectUrl='https://jgrwpwuvggdcvxabogwj.supabase.co'
+const publishableKey='sb_publishable_7dQUV_13s_afzMI36bDxqw_tQF03puj'
 const connected=/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(projectUrl)&&publishableKey.startsWith('sb_publishable_')
 const topics=data.flatMap(g=>g.items)
 for(const t of topics)t.s=0
