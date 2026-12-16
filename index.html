@@ -664,6 +664,15 @@ async function request(path,token='',method='GET',body){
  if(!response.ok)throw Error(String(response.status))
  return response.status===204?null:response.json()
 }
+function ownerPage(){return location.hash==='#owner'}
+window.addEventListener('hashchange',()=>{
+ if(!ownerPage()){
+  attempt++
+  if($('modal').open)$('modal').close()
+  if(session)$('auth').click()
+ }
+ $('auth').hidden=!ready||!ownerPage()
+})
 function account(token,seconds){
  clearTimeout(expiry)
  session=token
@@ -684,7 +693,7 @@ async function refresh(){
   const changed=topics.some(t=>t.s!==values.get(t.id))
   for(const t of topics)t.s=values.get(t.id)
   ready=true
-  $('auth').hidden=false
+  $('auth').hidden=!ownerPage()
   message('Synced · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))
   if(changed)render()
  }catch{
@@ -692,7 +701,7 @@ async function refresh(){
  }finally{loading=false}
 }
 async function mark(i,j,value){
- if(!session||writing||!ready)return
+ if(!ownerPage()||!session||writing||!ready)return
  const t=data[i].items[j],status=t.s===value?0:value
  writing=true
  revision++
@@ -727,7 +736,7 @@ $('cancel').onclick=()=>$('modal').close()
 $('modal').onclose=()=>{attempt++;$('form').reset();$('submit').disabled=false}
 $('form').onsubmit=async e=>{
  e.preventDefault()
- if(!connected||$('submit').disabled)return
+ if(!ownerPage()||!connected||$('submit').disabled)return
  const id=++attempt
  $('submit').disabled=true
  $('loginError').textContent=''
